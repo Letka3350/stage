@@ -608,8 +608,7 @@ footer img {
             <a href="https://www.instagram.com/stageclub.mostar/" target="_blank" class="btn btn-glass"><i class="fab fa-instagram"></i> Instagram</a>
         </div>
         <div class="video-indicator">
-            <i class="fas fa-circle-play" style="color: var(--gold);"></i>
-            <span id="bgVideoLabel">Pozadina: video_1.mp4 (1/4)</span>
+            <i class="fas fa-circle-play" style="color: var(--gold);"></i>         
         </div>
     </section>
 
@@ -795,13 +794,11 @@ footer img {
         // Pozadinski krug: svaki video jednom, pa ispočetka
         const bgPlaylist = ['video_1.mp4', 'video_2.mp4', 'video_4.mp4', 'video_5.mp4'];
         let bgIndex = 0;
-        const bgVideo = document.getElementById('bgPlaylistVideo');
-        const bgLabel = document.getElementById('bgVideoLabel');
+        const bgVideo = document.getElementById('bgPlaylistVideo');   
 
         function playBgVideo(index) {
             bgIndex = index % bgPlaylist.length;
-            bgVideo.src = bgPlaylist[bgIndex];
-            bgLabel.textContent = `Pozadina: ${bgPlaylist[bgIndex]} (${bgIndex + 1}/${bgPlaylist.length})`;
+            bgVideo.src = bgPlaylist[bgIndex];     
             bgVideo.play().catch(() => {});
         }
 
