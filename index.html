@@ -71,11 +71,10 @@
     left: 0;
     width: 100%;
     z-index: 1000;
-    padding: 0.9rem 5%;
+    padding: 0.75rem 5%;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 1.5rem;
     /* Puna tamna pozadina umjesto prozirne da se spoji s logom */
     background: #070709;
     border-bottom: 1px solid var(--border);
@@ -88,6 +87,10 @@ footer img {
     mix-blend-mode: screen;
     }
 
+        .brand-logo {
+            flex-shrink: 0;
+        }
+
         .brand-logo img {
             height: 46px;
             width: auto;
@@ -95,10 +98,14 @@ footer img {
             object-fit: contain;
         }
 
+        nav {
+            flex-shrink: 0;
+        }
+
         nav ul {
             display: flex;
             list-style: none;
-            gap: 2.2rem;
+            gap: 1.6rem;
             align-items: center;
         }
 
@@ -109,7 +116,6 @@ footer img {
             font-weight: 600;
             text-transform: uppercase;
             letter-spacing: 1px;
-            padding: 0.35rem 0.2rem;
             white-space: nowrap;
         }
 
@@ -120,20 +126,20 @@ footer img {
         .nav-cta {
             background: var(--gold-grad);
             color: #070709 !important;
-            padding: 0.65rem 1.35rem;
+            padding: 0.55rem 1.2rem;
             border-radius: 999px;
             font-weight: 800;
         }
 
         .burger {
             display: none;
+            flex-shrink: 0;
             background: none;
-            border: 1px solid var(--border);
-            border-radius: 10px;
+            border: none;
             color: var(--gold-light);
-            font-size: 1.4rem;
+            font-size: 1.5rem;
             cursor: pointer;
-            padding: 0.45rem 0.7rem;
+            padding: 0.25rem 0.4rem;
             line-height: 1;
             position: relative;
             z-index: 1002;
@@ -541,36 +547,23 @@ footer img {
         }
 
         @media (max-width: 720px) {
-            header {
-                padding: 0.8rem 5%;
-            }
             nav ul {
                 position: fixed;
                 top: 0;
                 right: -100%;
-                width: 80%;
-                max-width: 320px;
+                width: 78%;
                 height: 100vh;
                 height: 100dvh;
                 background: #09090d;
                 flex-direction: column;
                 justify-content: center;
                 gap: 2.2rem;
-                padding: 2rem;
                 transition: right 0.28s ease;
                 border-left: 1px solid var(--border);
                 z-index: 1001;
-                box-shadow: -12px 0 36px rgba(0, 0, 0, 0.75);
             }
             nav ul.open {
                 right: 0;
-            }
-            nav a {
-                font-size: 1rem;
-                padding: 0.5rem 0.75rem;
-            }
-            .nav-cta {
-                padding: 0.75rem 1.7rem;
             }
             .burger {
                 display: block;
@@ -616,7 +609,7 @@ footer img {
                 <li><a href="#rezervacije" class="nav-cta" onclick="closeNav()">Rezervacije</a></li>
             </ul>
         </nav>
-        <button class="burger" id="burgerBtn" onclick="toggleNav()" aria-label="Otvori ili zatvori meni">
+        <button class="burger" id="burgerBtn" onclick="toggleNav()" aria-label="Meni">
             <i class="fas fa-bars" id="burgerIcon"></i>
         </button>
     </header>
