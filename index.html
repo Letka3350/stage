@@ -22,7 +22,7 @@
             --border: rgba(212, 175, 55, 0.28);
         }
 
-- {
+        *, *::before, *::after {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
@@ -75,6 +75,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 1rem;
     /* Puna tamna pozadina umjesto prozirne da se spoji s logom */
     background: #070709;
     border-bottom: 1px solid var(--border);
@@ -139,7 +140,7 @@ footer img {
             color: var(--gold-light);
             font-size: 1.5rem;
             cursor: pointer;
-            padding: 0.25rem 0.4rem;
+            padding: 0.35rem 0.5rem;
             line-height: 1;
             position: relative;
             z-index: 1002;
@@ -547,6 +548,9 @@ footer img {
         }
 
         @media (max-width: 720px) {
+            header {
+                padding: 0.75rem 1.25rem;
+            }
             nav ul {
                 position: fixed;
                 top: 0;
@@ -566,7 +570,10 @@ footer img {
                 right: 0;
             }
             .burger {
-                display: block;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                margin-right: 0.15rem;
             }
             .events-list {
                 grid-template-columns: 1fr;
@@ -616,7 +623,7 @@ footer img {
 
     <!-- HERO -->
     <section class="hero" id="top">
-        <div class="pill"><i class="fas fa-crown"></i> Season 2.0 • Mostar</div>
+        <div class="pill"><i class="fas fa-crown"></i> Mostar</div>
         <img src="stage-logo.png" alt="STAGE Night Club & More" class="hero-logo">
         <p>Morning ☕ or night gateway 🌅. Najluđe večeri u Mostaru, nastupi uživo i vrhunska atmosfera.</p>
         <div class="hero-actions">
@@ -798,7 +805,7 @@ footer img {
 
     <footer>
         <img src="stage-logo.png" alt="STAGE Night Club & More">
-        <p>© 2026 Stage Club Mostar • Season 2.0</p>
+        <p>© 2026 Stage Club Mostar</p>
     </footer>
 
     <script>
