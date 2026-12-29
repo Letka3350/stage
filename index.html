@@ -71,10 +71,11 @@
     left: 0;
     width: 100%;
     z-index: 1000;
-    padding: 0.75rem 5%;
+    padding: 0.9rem 5%;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 1.5rem;
     /* Puna tamna pozadina umjesto prozirne da se spoji s logom */
     background: #070709;
     border-bottom: 1px solid var(--border);
@@ -97,7 +98,7 @@ footer img {
         nav ul {
             display: flex;
             list-style: none;
-            gap: 1.6rem;
+            gap: 2.2rem;
             align-items: center;
         }
 
@@ -108,6 +109,8 @@ footer img {
             font-weight: 600;
             text-transform: uppercase;
             letter-spacing: 1px;
+            padding: 0.35rem 0.2rem;
+            white-space: nowrap;
         }
 
         nav a:hover {
@@ -117,7 +120,7 @@ footer img {
         .nav-cta {
             background: var(--gold-grad);
             color: #070709 !important;
-            padding: 0.55rem 1.2rem;
+            padding: 0.65rem 1.35rem;
             border-radius: 999px;
             font-weight: 800;
         }
@@ -125,10 +128,15 @@ footer img {
         .burger {
             display: none;
             background: none;
-            border: none;
+            border: 1px solid var(--border);
+            border-radius: 10px;
             color: var(--gold-light);
-            font-size: 1.5rem;
+            font-size: 1.4rem;
             cursor: pointer;
+            padding: 0.45rem 0.7rem;
+            line-height: 1;
+            position: relative;
+            z-index: 1002;
         }
 
         /* --- HERO --- */
@@ -533,20 +541,36 @@ footer img {
         }
 
         @media (max-width: 720px) {
+            header {
+                padding: 0.8rem 5%;
+            }
             nav ul {
                 position: fixed;
                 top: 0;
                 right: -100%;
-                width: 78%;
+                width: 80%;
+                max-width: 320px;
                 height: 100vh;
+                height: 100dvh;
                 background: #09090d;
                 flex-direction: column;
                 justify-content: center;
+                gap: 2.2rem;
+                padding: 2rem;
                 transition: right 0.28s ease;
                 border-left: 1px solid var(--border);
+                z-index: 1001;
+                box-shadow: -12px 0 36px rgba(0, 0, 0, 0.75);
             }
             nav ul.open {
                 right: 0;
+            }
+            nav a {
+                font-size: 1rem;
+                padding: 0.5rem 0.75rem;
+            }
+            .nav-cta {
+                padding: 0.75rem 1.7rem;
             }
             .burger {
                 display: block;
@@ -592,8 +616,8 @@ footer img {
                 <li><a href="#rezervacije" class="nav-cta" onclick="closeNav()">Rezervacije</a></li>
             </ul>
         </nav>
-        <button class="burger" onclick="toggleNav()" aria-label="Meni">
-            <i class="fas fa-bars"></i>
+        <button class="burger" id="burgerBtn" onclick="toggleNav()" aria-label="Otvori ili zatvori meni">
+            <i class="fas fa-bars" id="burgerIcon"></i>
         </button>
     </header>
 
@@ -817,11 +841,24 @@ footer img {
 
         // Navigacija na mobitelu
         function toggleNav() {
-            document.getElementById('navMenu').classList.toggle('open');
+            const menu = document.getElementById('navMenu');
+            const icon = document.getElementById('burgerIcon');
+            const isOpen = menu.classList.toggle('open');
+            icon.className = isOpen ? 'fas fa-xmark' : 'fas fa-bars';
         }
         function closeNav() {
-            document.getElementById('navMenu').classList.remove('open');
+            const menu = document.getElementById('navMenu');
+            const icon = document.getElementById('burgerIcon');
+            menu.classList.remove('open');
+            if (icon) icon.className = 'fas fa-bars';
         }
+        document.addEventListener('click', (e) => {
+            const menu = document.getElementById('navMenu');
+            const burger = document.getElementById('burgerBtn');
+            if (menu.classList.contains('open') && !menu.contains(e.target) && !burger.contains(e.target)) {
+                closeNav();
+            }
+        });
 
         // Odabir eventa i skrol na rezervacije
         function pickEvent(val) {
